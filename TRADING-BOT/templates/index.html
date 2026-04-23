@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trading Bot UI</title>
+</head>
+<body>
+    <center>
+    <h2>📊 Trading Bot</h2>
+
+    <form method="POST">
+        Symbol: <input type="text" name="symbol" required><br><br>
+
+        Side:
+        <select name="side">
+            <option>BUY</option>
+            <option>SELL</option>
+        </select><br><br>
+
+        Type:
+        <select name="type">
+            <option>MARKET</option>
+            <option>LIMIT</option>
+        </select><br><br>
+
+        Quantity: <input type="number" step="0.001" name="quantity" required><br><br>
+
+        Price (for LIMIT): <input type="number" step="0.01" name="price"><br><br>
+
+        <button type="submit">Place Order</button>
+    </form>
+
+    {% if result %}
+        <h3>✅ Order Success</h3>
+        <p>Order ID: {{ result.orderId }}</p>
+        <p>Status: {{ result.status }}</p>
+        <p>Executed Qty: {{ result.executedQty }}</p>
+    {% endif %}
+
+    {% if error %}
+        <h3>❌ Error</h3>
+        <p>{{ error }}</p>
+    {% endif %}
+    </center>
+
+</body>
+</html>
